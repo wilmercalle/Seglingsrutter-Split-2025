@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_962afb7e8b8fcdbaf361384fbb1d8b35 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; bottom: 140px; left: 20px; z-index:9999;
+background:white; padding:10px; border:1px solid #999; border-radius:8px;
+font-size:12px; max-height:320px; overflow:auto;">
+<b>Etappdistanser (nm)</b>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th>Dag</th>
+      <th>Från</th>
+      <th>Delmål</th>
+      <th>Till</th>
+      <th>Distans (nm)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Dag 1A</td>
+      <td>Marina Trogir SCT</td>
+      <td>—</td>
+      <td>Martinis Marchi (Šolta)</td>
+      <td>7.2</td>
+    </tr>
+    <tr>
+      <td>Dag 2A</td>
+      <td>Martinis Marchi (Šolta)</td>
+      <td>—</td>
+      <td>Vis (Vis Town Bay)</td>
+      <td>20.4</td>
+    </tr>
+    <tr>
+      <td>Dag 3A</td>
+      <td>Vis (Vis Town Bay)</td>
+      <td>—</td>
+      <td>Sveta Nedilja (Bilo Idro)</td>
+      <td>18.2</td>
+    </tr>
+    <tr>
+      <td>Dag 4A</td>
+      <td>Sveta Nedilja (Bilo Idro)</td>
+      <td>—</td>
+      <td>Palmizana (ACI)</td>
+      <td>8.5</td>
+    </tr>
+    <tr>
+      <td>Dag 5A</td>
+      <td>Palmizana (ACI)</td>
+      <td>—</td>
+      <td>Stari Grad (Hvar)</td>
+      <td>8.3</td>
+    </tr>
+    <tr>
+      <td>Dag 6A</td>
+      <td>Stari Grad (Hvar)</td>
+      <td>—</td>
+      <td>Lonely Paradise (Šolta)</td>
+      <td>17.1</td>
+    </tr>
+    <tr>
+      <td>Dag 7A</td>
+      <td>Lonely Paradise (Šolta)</td>
+      <td>—</td>
+      <td>Marina Trogir SCT (mål)</td>
+      <td>8.7</td>
+    </tr>
+    <tr>
+      <td>Totalt A</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>88.4</td>
+    </tr>
+    <tr>
+      <td>Dag 1B</td>
+      <td>Marina Trogir SCT</td>
+      <td>—</td>
+      <td>Sesula Bay (Šolta)</td>
+      <td>7.4</td>
+    </tr>
+    <tr>
+      <td>Dag 2B</td>
+      <td>Sesula Bay (Šolta)</td>
+      <td>—</td>
+      <td>Vis (Vis Town Bay)</td>
+      <td>20.0</td>
+    </tr>
+    <tr>
+      <td>Dag 3B</td>
+      <td>Vis (Vis Town Bay)</td>
+      <td>—</td>
+      <td>Sveta Nedilja (Bilo Idro)</td>
+      <td>18.2</td>
+    </tr>
+    <tr>
+      <td>Dag 4B</td>
+      <td>Sveta Nedilja (Bilo Idro)</td>
+      <td>—</td>
+      <td>Palmizana (ACI)</td>
+      <td>8.5</td>
+    </tr>
+    <tr>
+      <td>Dag 5B</td>
+      <td>Palmizana (ACI)</td>
+      <td>—</td>
+      <td>Stari Grad (Hvar)</td>
+      <td>8.3</td>
+    </tr>
+    <tr>
+      <td>Dag 6B</td>
+      <td>Stari Grad (Hvar)</td>
+      <td>—</td>
+      <td>Martinis Marchi (Šolta)</td>
+      <td>21.5</td>
+    </tr>
+    <tr>
+      <td>Dag 7B</td>
+      <td>Martinis Marchi (Šolta)</td>
+      <td>—</td>
+      <td>Marina Trogir SCT (mål)</td>
+      <td>7.2</td>
+    </tr>
+    <tr>
+      <td>Totalt B</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>91.0</td>
+    </tr>
+  </tbody>
+</table>
+<div style="margin-top:6px;"><b>Summering:</b> Totalt A = 88.4 nm &nbsp;|&nbsp; Totalt B = 91.0 nm</div>
+</div>
+    
+<div style="position: fixed; bottom: 20px; left: 20px; z-index:9999;
+background:white; padding:6px 10px; border:1px solid #999; border-radius:8px; font-size:13px;">
+<b>Teckenförklaring</b><br>
+🔴 Röd linje = Variant A &nbsp;|&nbsp; 🔵 Blå linje = Variant B<br>
+📍 Markörtext = Dagsnummer + variant (t.ex. 1A/1B)<br>
+🔵 Blå ram på markör = Alternativt stopp (endast A eller B)
+</div>
+    
+            <div class="folium-map" id="map_962afb7e8b8fcdbaf361384fbb1d8b35" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_962afb7e8b8fcdbaf361384fbb1d8b35 = L.map(
+                "map_962afb7e8b8fcdbaf361384fbb1d8b35",
+                {
+                    center: [43.3, 16.45],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 9,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f14a9920bc368370ecd8b257702630c5 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            var poly_line_6e65289e6237ef48ad300b52e0ff09e6 = L.polyline(
+                [[43.512881, 16.244836], [43.399883, 16.192222]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_6e65289e6237ef48ad300b52e0ff09e6.bindTooltip(
+                `<div>
+                     Variant A
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_cb9e4b5e463615170c537eb33981c3a7 = L.polyline(
+                [[43.399883, 16.192222], [43.060556, 16.183611]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_cb9e4b5e463615170c537eb33981c3a7.bindTooltip(
+                `<div>
+                     Variant A
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_c4274af7c13b88d9d51e175b31446e99 = L.polyline(
+                [[43.060556, 16.183611], [43.134167, 16.586111]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_c4274af7c13b88d9d51e175b31446e99.bindTooltip(
+                `<div>
+                     Variant A
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_0f7821c6a5971ae7526ebd1e41c7421d = L.polyline(
+                [[43.134167, 16.586111], [43.168333, 16.396667]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_0f7821c6a5971ae7526ebd1e41c7421d.bindTooltip(
+                `<div>
+                     Variant A
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_03c873a45041c4f093ddb4e5144c02ea = L.polyline(
+                [[43.168333, 16.396667], [43.18459, 16.585]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_03c873a45041c4f093ddb4e5144c02ea.bindTooltip(
+                `<div>
+                     Variant A
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_d20894db4059a31e3f7de95b668ce8d9 = L.polyline(
+                [[43.18459, 16.585], [43.370833, 16.288333]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_d20894db4059a31e3f7de95b668ce8d9.bindTooltip(
+                `<div>
+                     Variant A
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_de611c383d5aff38e44d5a28e09649ca = L.polyline(
+                [[43.370833, 16.288333], [43.512881, 16.244836]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_de611c383d5aff38e44d5a28e09649ca.bindTooltip(
+                `<div>
+                     Variant A
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_736e5c6189abfeda64a19e506f8686e2 = L.polyline(
+                [[43.512881, 16.244836], [43.39247, 16.21007]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_736e5c6189abfeda64a19e506f8686e2.bindTooltip(
+                `<div>
+                     Variant B
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_355f02462c44c569f19bb42719a6a810 = L.polyline(
+                [[43.39247, 16.21007], [43.060556, 16.183611]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_355f02462c44c569f19bb42719a6a810.bindTooltip(
+                `<div>
+                     Variant B
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_bd71dececb32b9031961a23040522b7b = L.polyline(
+                [[43.060556, 16.183611], [43.134167, 16.586111]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_bd71dececb32b9031961a23040522b7b.bindTooltip(
+                `<div>
+                     Variant B
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_07d443d8bf1a9a0f2b122e01993b2236 = L.polyline(
+                [[43.134167, 16.586111], [43.168333, 16.396667]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_07d443d8bf1a9a0f2b122e01993b2236.bindTooltip(
+                `<div>
+                     Variant B
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_2ca73fc37b52f8dfed74c48517cdc066 = L.polyline(
+                [[43.168333, 16.396667], [43.18459, 16.585]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_2ca73fc37b52f8dfed74c48517cdc066.bindTooltip(
+                `<div>
+                     Variant B
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_4bdf63a01eaa08de2523b98547739c8b = L.polyline(
+                [[43.18459, 16.585], [43.399883, 16.192222]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_4bdf63a01eaa08de2523b98547739c8b.bindTooltip(
+                `<div>
+                     Variant B
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_fcadb587e78396a2fd703fa11ec61016 = L.polyline(
+                [[43.399883, 16.192222], [43.512881, 16.244836]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            poly_line_fcadb587e78396a2fd703fa11ec61016.bindTooltip(
+                `<div>
+                     Variant B
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_d09c6fba5fbe7f31a625a0e3a53699bc = L.marker(
+                [43.512881, 16.244836],
+                {}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            var div_icon_8219dab39cf0dcccbbb3c1f8af5225e3 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: white;\n                    color: black;\n                    border-radius: 14px;\n                    min-width: 44px;\n                    height: 28px;\n                    padding: 0 6px;\n                    display: inline-flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 13px;\n                    border: 2px solid black;\n                    box-shadow: 0 1px 2px rgba(0,0,0,0.3);\n                    \"\u003eStart\u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_d09c6fba5fbe7f31a625a0e3a53699bc.setIcon(div_icon_8219dab39cf0dcccbbb3c1f8af5225e3);
+        
+    
+            marker_d09c6fba5fbe7f31a625a0e3a53699bc.bindTooltip(
+                `<div>
+                     Start – Marina Trogir SCT
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_c7566cb67c768a1065f6e601f8991261 = L.marker(
+                [43.399883, 16.192222],
+                {}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            var div_icon_524cd3b59b6b4f8e9f0e423544f3c74d = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: white;\n                    color: black;\n                    border-radius: 14px;\n                    min-width: 44px;\n                    height: 28px;\n                    padding: 0 6px;\n                    display: inline-flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 13px;\n                    border: 2px solid black;\n                    box-shadow: 0 1px 2px rgba(0,0,0,0.3);\n                    \"\u003e1A / 6B\u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_c7566cb67c768a1065f6e601f8991261.setIcon(div_icon_524cd3b59b6b4f8e9f0e423544f3c74d);
+        
+    
+            marker_c7566cb67c768a1065f6e601f8991261.bindTooltip(
+                `<div>
+                     1A / 6B – Martinis Marchi (Šolta)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_f755efa45cb0ae148fd7e4ee9c13f1a6 = L.marker(
+                [43.39247, 16.21007],
+                {}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            var div_icon_dbd3799d6c4a15e66c37960ee1d259d8 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: white;\n                    color: black;\n                    border-radius: 14px;\n                    min-width: 44px;\n                    height: 28px;\n                    padding: 0 6px;\n                    display: inline-flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 13px;\n                    border: 2px solid blue;\n                    box-shadow: 0 1px 2px rgba(0,0,0,0.3);\n                    \"\u003e1B\u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_f755efa45cb0ae148fd7e4ee9c13f1a6.setIcon(div_icon_dbd3799d6c4a15e66c37960ee1d259d8);
+        
+    
+            marker_f755efa45cb0ae148fd7e4ee9c13f1a6.bindTooltip(
+                `<div>
+                     1B – Sesula Bay (Šolta)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_3f8a07f778a8a4a358e147e7c51b4357 = L.marker(
+                [43.060556, 16.183611],
+                {}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            var div_icon_73aa1888bffb39ef57a375dd80e6df8a = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: white;\n                    color: black;\n                    border-radius: 14px;\n                    min-width: 44px;\n                    height: 28px;\n                    padding: 0 6px;\n                    display: inline-flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 13px;\n                    border: 2px solid black;\n                    box-shadow: 0 1px 2px rgba(0,0,0,0.3);\n                    \"\u003e2A / 2B\u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_3f8a07f778a8a4a358e147e7c51b4357.setIcon(div_icon_73aa1888bffb39ef57a375dd80e6df8a);
+        
+    
+            marker_3f8a07f778a8a4a358e147e7c51b4357.bindTooltip(
+                `<div>
+                     2A / 2B – Vis (Vis Town Bay)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_f37364322c80e3357b3b832c4c4710d8 = L.marker(
+                [43.134167, 16.586111],
+                {}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            var div_icon_4037973ecc41be63a5dd3660b2934086 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: white;\n                    color: black;\n                    border-radius: 14px;\n                    min-width: 44px;\n                    height: 28px;\n                    padding: 0 6px;\n                    display: inline-flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 13px;\n                    border: 2px solid black;\n                    box-shadow: 0 1px 2px rgba(0,0,0,0.3);\n                    \"\u003e3A / 3B\u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_f37364322c80e3357b3b832c4c4710d8.setIcon(div_icon_4037973ecc41be63a5dd3660b2934086);
+        
+    
+            marker_f37364322c80e3357b3b832c4c4710d8.bindTooltip(
+                `<div>
+                     3A / 3B – Sveta Nedilja (Bilo Idro)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_4c7de5fcaca12019abea4c6562cbf349 = L.marker(
+                [43.168333, 16.396667],
+                {}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            var div_icon_ba535f70cfd05f9306ec32acb1a6106a = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: white;\n                    color: black;\n                    border-radius: 14px;\n                    min-width: 44px;\n                    height: 28px;\n                    padding: 0 6px;\n                    display: inline-flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 13px;\n                    border: 2px solid black;\n                    box-shadow: 0 1px 2px rgba(0,0,0,0.3);\n                    \"\u003e4A / 4B\u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_4c7de5fcaca12019abea4c6562cbf349.setIcon(div_icon_ba535f70cfd05f9306ec32acb1a6106a);
+        
+    
+            marker_4c7de5fcaca12019abea4c6562cbf349.bindTooltip(
+                `<div>
+                     4A / 4B – Palmizana (ACI)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_bdf5f855804cd2f950c5d1fcc4a860d4 = L.marker(
+                [43.18459, 16.585],
+                {}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            var div_icon_70d9aee7e746715aea1ece2417d94bad = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: white;\n                    color: black;\n                    border-radius: 14px;\n                    min-width: 44px;\n                    height: 28px;\n                    padding: 0 6px;\n                    display: inline-flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 13px;\n                    border: 2px solid black;\n                    box-shadow: 0 1px 2px rgba(0,0,0,0.3);\n                    \"\u003e5A / 5B\u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_bdf5f855804cd2f950c5d1fcc4a860d4.setIcon(div_icon_70d9aee7e746715aea1ece2417d94bad);
+        
+    
+            marker_bdf5f855804cd2f950c5d1fcc4a860d4.bindTooltip(
+                `<div>
+                     5A / 5B – Stari Grad (Hvar)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_5d6c62eef12a82703749f0a838717338 = L.marker(
+                [43.370833, 16.288333],
+                {}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            var div_icon_e0c3c8c509bc26f045274902a5371a72 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: white;\n                    color: black;\n                    border-radius: 14px;\n                    min-width: 44px;\n                    height: 28px;\n                    padding: 0 6px;\n                    display: inline-flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 13px;\n                    border: 2px solid blue;\n                    box-shadow: 0 1px 2px rgba(0,0,0,0.3);\n                    \"\u003e6A\u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_5d6c62eef12a82703749f0a838717338.setIcon(div_icon_e0c3c8c509bc26f045274902a5371a72);
+        
+    
+            marker_5d6c62eef12a82703749f0a838717338.bindTooltip(
+                `<div>
+                     6A – Lonely Paradise (Šolta)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_d94559046345bb648047f8df09821070 = L.marker(
+                [43.512881, 16.244836],
+                {}
+            ).addTo(map_962afb7e8b8fcdbaf361384fbb1d8b35);
+        
+    
+            var div_icon_e160a91f9c62222b77107c8972812ffb = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: white;\n                    color: black;\n                    border-radius: 14px;\n                    min-width: 44px;\n                    height: 28px;\n                    padding: 0 6px;\n                    display: inline-flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 13px;\n                    border: 2px solid black;\n                    box-shadow: 0 1px 2px rgba(0,0,0,0.3);\n                    \"\u003e7A / 7B\u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_d94559046345bb648047f8df09821070.setIcon(div_icon_e160a91f9c62222b77107c8972812ffb);
+        
+    
+            marker_d94559046345bb648047f8df09821070.bindTooltip(
+                `<div>
+                     7A / 7B – Marina Trogir SCT (mål)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+</script>
+</html>

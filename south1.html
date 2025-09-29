@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5c264556c7838fcb9cc5444bb5a4a68f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; bottom: 120px; left: 20px; z-index:9999;
+background:white; padding:10px; border:1px solid #999; border-radius:8px;
+font-size:12px; max-height:300px; overflow:auto;">
+<b>Etappdistanser (nm)</b>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: left;">
+      <th>Dag</th>
+      <th>Från</th>
+      <th>Delmål</th>
+      <th>Till</th>
+      <th>Distans (nm)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Dag 1</td>
+      <td>Marina Trogir SCT</td>
+      <td>—</td>
+      <td>Sesula Bay (Šolta)</td>
+      <td>7.5</td>
+    </tr>
+    <tr>
+      <td>Dag 2</td>
+      <td>Sesula Bay (Šolta)</td>
+      <td>—</td>
+      <td>Vis (Vis Town Bay)</td>
+      <td>20.0</td>
+    </tr>
+    <tr>
+      <td>Dag 3</td>
+      <td>Vis (Vis Town Bay)</td>
+      <td>—</td>
+      <td>Skrivena Luka (Lastovo)</td>
+      <td>36.4</td>
+    </tr>
+    <tr>
+      <td>Dag 4</td>
+      <td>Skrivena Luka (Lastovo)</td>
+      <td>—</td>
+      <td>Korcula Town (Korčula)</td>
+      <td>17.1</td>
+    </tr>
+    <tr>
+      <td>Dag 5</td>
+      <td>Korcula Town (Korčula)</td>
+      <td>—</td>
+      <td>Uvala Gradina (Korčula)</td>
+      <td>19.2</td>
+    </tr>
+    <tr>
+      <td>Dag 6</td>
+      <td>Uvala Gradina (Korčula)</td>
+      <td>—</td>
+      <td>Palmizana (Pakleni Islands)</td>
+      <td>18.3</td>
+    </tr>
+    <tr>
+      <td>Dag 7</td>
+      <td>Palmizana (Pakleni Islands)</td>
+      <td>—</td>
+      <td>Marina Trogir SCT (mål)</td>
+      <td>22.0</td>
+    </tr>
+    <tr>
+      <td>Totalt</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>140.3</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    
+<div style="position: fixed; bottom: 20px; left: 20px; z-index:9999;
+background:white; padding:6px 10px; border:1px solid #999; border-radius:8px; font-size:13px;">
+<b>Teckenförklaring</b><br>
+🔴 Numrerad markör = Etappmål<br>
+Linje = dagsrutt
+</div>
+    
+            <div class="folium-map" id="map_5c264556c7838fcb9cc5444bb5a4a68f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5c264556c7838fcb9cc5444bb5a4a68f = L.map(
+                "map_5c264556c7838fcb9cc5444bb5a4a68f",
+                {
+                    center: [43.2, 16.7],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 8,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d1488382b4687bb346040799f6b01130 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var marker_30146c9991df8888ad5c9257fd6bc9c2 = L.marker(
+                [43.51288, 16.25136],
+                {}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var div_icon_a7255a1cfe178570c29323cde97c8826 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: red;\n                    color: white;\n                    border-radius: 50%;\n                    width: 28px;\n                    height: 28px;\n                    display: flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 14px;\n                    border: 2px solid black;\"\u003e\n                    1\n                \u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_30146c9991df8888ad5c9257fd6bc9c2.setIcon(div_icon_a7255a1cfe178570c29323cde97c8826);
+        
+    
+            marker_30146c9991df8888ad5c9257fd6bc9c2.bindTooltip(
+                `<div>
+                     1. Marina Trogir SCT
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_81ab41ef0185925ca8606ea9b2350a0d = L.marker(
+                [43.39247, 16.21007],
+                {}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var div_icon_27f8dbb38ee52599a3fe9b81e011035e = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: red;\n                    color: white;\n                    border-radius: 50%;\n                    width: 28px;\n                    height: 28px;\n                    display: flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 14px;\n                    border: 2px solid black;\"\u003e\n                    2\n                \u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_81ab41ef0185925ca8606ea9b2350a0d.setIcon(div_icon_27f8dbb38ee52599a3fe9b81e011035e);
+        
+    
+            marker_81ab41ef0185925ca8606ea9b2350a0d.bindTooltip(
+                `<div>
+                     2. Sesula Bay (Šolta)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_68c24523eaeaad7d2aebc7e808990173 = L.marker(
+                [43.060556, 16.183611],
+                {}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var div_icon_195245203bb293629197a2a11a4432c8 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: red;\n                    color: white;\n                    border-radius: 50%;\n                    width: 28px;\n                    height: 28px;\n                    display: flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 14px;\n                    border: 2px solid black;\"\u003e\n                    3\n                \u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_68c24523eaeaad7d2aebc7e808990173.setIcon(div_icon_195245203bb293629197a2a11a4432c8);
+        
+    
+            marker_68c24523eaeaad7d2aebc7e808990173.bindTooltip(
+                `<div>
+                     3. Vis (Vis Town Bay)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_36e415dea3eb12aac2f324a25055b50d = L.marker(
+                [42.742778, 16.888611],
+                {}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var div_icon_b9d4b9271723b00f6dc96639d5af1301 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: red;\n                    color: white;\n                    border-radius: 50%;\n                    width: 28px;\n                    height: 28px;\n                    display: flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 14px;\n                    border: 2px solid black;\"\u003e\n                    4\n                \u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_36e415dea3eb12aac2f324a25055b50d.setIcon(div_icon_b9d4b9271723b00f6dc96639d5af1301);
+        
+    
+            marker_36e415dea3eb12aac2f324a25055b50d.bindTooltip(
+                `<div>
+                     4. Skrivena Luka (Lastovo)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_9bc8a9c46eb48c4e17efc3f0dd55d2be = L.marker(
+                [42.961111, 17.136944],
+                {}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var div_icon_2d2815e8c3b408123c04165d23fea09b = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: red;\n                    color: white;\n                    border-radius: 50%;\n                    width: 28px;\n                    height: 28px;\n                    display: flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 14px;\n                    border: 2px solid black;\"\u003e\n                    5\n                \u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_9bc8a9c46eb48c4e17efc3f0dd55d2be.setIcon(div_icon_2d2815e8c3b408123c04165d23fea09b);
+        
+    
+            marker_9bc8a9c46eb48c4e17efc3f0dd55d2be.bindTooltip(
+                `<div>
+                     5. Korcula Town (Korčula)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_6913ced4153e9cbfd8baaf39128d0aa3 = L.marker(
+                [42.9525, 16.700833],
+                {}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var div_icon_54d83fe9f1f07eeb79dad6e8f2de81dd = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: red;\n                    color: white;\n                    border-radius: 50%;\n                    width: 28px;\n                    height: 28px;\n                    display: flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 14px;\n                    border: 2px solid black;\"\u003e\n                    6\n                \u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_6913ced4153e9cbfd8baaf39128d0aa3.setIcon(div_icon_54d83fe9f1f07eeb79dad6e8f2de81dd);
+        
+    
+            marker_6913ced4153e9cbfd8baaf39128d0aa3.bindTooltip(
+                `<div>
+                     6. Uvala Gradina (Korčula)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_b2a0daf57a5900311552b126dc882680 = L.marker(
+                [43.162222, 16.399444],
+                {}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var div_icon_380cba40770fe4bd394f2407bad97c35 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: red;\n                    color: white;\n                    border-radius: 50%;\n                    width: 28px;\n                    height: 28px;\n                    display: flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 14px;\n                    border: 2px solid black;\"\u003e\n                    7\n                \u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_b2a0daf57a5900311552b126dc882680.setIcon(div_icon_380cba40770fe4bd394f2407bad97c35);
+        
+    
+            marker_b2a0daf57a5900311552b126dc882680.bindTooltip(
+                `<div>
+                     7. Palmizana (Pakleni Islands)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_3aff2c34bd439351eda9f0e4f8c27e41 = L.marker(
+                [43.51288, 16.25136],
+                {}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var div_icon_95a6a853895048130a01ef4aa41b2281 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"position: relative; text-align: center;\"\u003e\n                \u003cdiv style=\"\n                    background-color: red;\n                    color: white;\n                    border-radius: 50%;\n                    width: 28px;\n                    height: 28px;\n                    display: flex;\n                    align-items: center;\n                    justify-content: center;\n                    font-size: 14px;\n                    border: 2px solid black;\"\u003e\n                    8\n                \u003c/div\u003e\n            \u003c/div\u003e\n            "});
+            marker_3aff2c34bd439351eda9f0e4f8c27e41.setIcon(div_icon_95a6a853895048130a01ef4aa41b2281);
+        
+    
+            marker_3aff2c34bd439351eda9f0e4f8c27e41.bindTooltip(
+                `<div>
+                     8. Marina Trogir SCT (mål)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_b905c36a257352ecf4339c1978f22733 = L.polyline(
+                [[43.51288, 16.25136], [43.39247, 16.21007]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var poly_line_e16f7d01d1a1cbb792862c8554c110eb = L.polyline(
+                [[43.39247, 16.21007], [43.060556, 16.183611]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var poly_line_05486a52dda01b696f7376ed9febbcdd = L.polyline(
+                [[43.060556, 16.183611], [42.742778, 16.888611]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var poly_line_6290a027fcf2c9754a44b9add4cd2318 = L.polyline(
+                [[42.742778, 16.888611], [42.961111, 17.136944]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var poly_line_c3b5b8abab981a7608fc3345d75df6e2 = L.polyline(
+                [[42.961111, 17.136944], [42.9525, 16.700833]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var poly_line_9ffac45e770f61274ec6ec174762f82e = L.polyline(
+                [[42.9525, 16.700833], [43.162222, 16.399444]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+    
+            var poly_line_a3e060dce4674f8e81c45bd3064d7d08 = L.polyline(
+                [[43.162222, 16.399444], [43.51288, 16.25136]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_5c264556c7838fcb9cc5444bb5a4a68f);
+        
+</script>
+</html>

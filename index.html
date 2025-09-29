@@ -1,0 +1,126 @@
+
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Seglingsrutter – välj & jämför</title>
+<style>
+  :root {
+    --bg:#0b0c0f; --panel:#12141a; --muted:#9aa4b2; --ink:#e7ecf3; --accent:#61dafb;
+    --btn:#1f232c; --btnh:#2a2f3a; --border:#2b3240;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--panel);position:sticky;top:0;z-index:10}
+  h1{font-size:18px;margin:0;font-weight:600}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  button.tab{background:var(--btn);color:var(--ink);border:1px solid var(--border);padding:8px 12px;border-radius:999px;cursor:pointer}
+  button.tab.active{outline:2px solid var(--accent);}
+  .wrap{padding:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+  .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02)}
+  select, a.btn{background:var(--btn);color:var(--ink);border:1px solid var(--border);padding:8px 12px;border-radius:10px;text-decoration:none}
+  select{min-width:200px}
+  .ifr{width:100%;height:70vh;border:0}
+  .grid-2{display:grid;grid-template-columns:1fr;gap:8px}
+  @media (min-width: 1000px){ .grid-2{grid-template-columns:1fr 1fr} }
+  .hint{color:var(--muted);font-size:13px;padding:10px 14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Seglingsrutter – välj & jämför</h1>
+  <div class="tabs">
+    <button class="tab active" data-target="single">Visa en rutt</button>
+    <button class="tab" data-target="compare">Jämför två rutter</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- Single route view -->
+  <section id="single" class="card">
+    <div class="controls">
+      <label for="singleSelect">Välj rutt:</label>
+      <select id="singleSelect">
+        <option value="north.html">Norrut</option>
+        <option value="south1.html">Söderut (förslag 1)</option>
+        <option value="south2.html">Söderut (förslag 2)</option>
+      </select>
+      <a class="btn" id="openNew" href="#" target="_blank" rel="noopener">Öppna i ny flik</a>
+    </div>
+    <iframe class="ifr" id="singleFrame" src="north.html"></iframe>
+    <div class="hint">Tips: I presentation – växla rutt via rullistan. Du kan också öppna kartan i ny flik.</div>
+  </section>
+
+  <!-- Compare view -->
+  <section id="compare" class="card" style="display:none">
+    <div class="controls">
+      <div>
+        <label for="leftSelect">Vänster:</label>
+        <select id="leftSelect">
+          <option value="north.html">Norrut</option>
+          <option value="south1.html">Söderut (förslag 1)</option>
+          <option value="south2.html" selected>Söderut (förslag 2)</option>
+        </select>
+        <a class="btn" id="openLeft" href="#" target="_blank" rel="noopener">Öppna vänster i ny flik</a>
+      </div>
+      <div>
+        <label for="rightSelect">Höger:</label>
+        <select id="rightSelect">
+          <option value="north.html" selected>Norrut</option>
+          <option value="south1.html">Söderut (förslag 1)</option>
+          <option value="south2.html">Söderut (förslag 2)</option>
+        </select>
+        <a class="btn" id="openRight" href="#" target="_blank" rel="noopener">Öppna höger i ny flik</a>
+      </div>
+    </div>
+    <div class="grid-2">
+      <iframe class="ifr" id="leftFrame" src="south2.html"></iframe>
+      <iframe class="ifr" id="rightFrame" src="north.html"></iframe>
+    </div>
+    <div class="hint">Tips: Du kan välja vilka två rutter som helst att jämföra. Zoom och panoreringsläge är separata i varje ruta.</div>
+  </section>
+</div>
+
+<script>
+  // Tabs
+  const tabs = document.querySelectorAll('button.tab');
+  const single = document.getElementById('single');
+  const compare = document.getElementById('compare');
+  tabs.forEach(btn => btn.addEventListener('click', () => {
+    tabs.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.target;
+    single.style.display = target === 'single' ? '' : 'none';
+    compare.style.display = target === 'compare' ? '' : 'none';
+  }));
+
+  // Single view controls
+  const singleSelect = document.getElementById('singleSelect');
+  const singleFrame = document.getElementById('singleFrame');
+  const openNew = document.getElementById('openNew');
+  function updateSingle(){
+    const src = singleSelect.value;
+    singleFrame.src = src;
+    openNew.href = src;
+  }
+  singleSelect.addEventListener('change', updateSingle);
+  updateSingle();
+
+  // Compare controls
+  const leftSelect = document.getElementById('leftSelect');
+  const rightSelect = document.getElementById('rightSelect');
+  const leftFrame = document.getElementById('leftFrame');
+  const rightFrame = document.getElementById('rightFrame');
+  const openLeft = document.getElementById('openLeft');
+  const openRight = document.getElementById('openRight');
+
+  function updateLeft(){ leftFrame.src = leftSelect.value; openLeft.href = leftSelect.value; }
+  function updateRight(){ rightFrame.src = rightSelect.value; openRight.href = rightSelect.value; }
+  leftSelect.addEventListener('change', updateLeft);
+  rightSelect.addEventListener('change', updateRight);
+  updateLeft(); updateRight();
+</script>
+</body>
+</html>
